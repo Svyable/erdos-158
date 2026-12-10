@@ -57,7 +57,7 @@ stubs.
 
 ## Files
 
-- `Erdos158.lean` — scaffold root, intentionally empty (see its header).
+- `Erdos158.lean` — scaffold root, containing only a scaffold marker (see its header).
 - `research/158-ADJACENCY.md` — what `lindstrom` gives, why finite bounds
   don't touch liminf, and the shape of the missing argument.
 - `formalization.yaml` — DRAFT Palomar metadata (fill repo/commit on tap).
