@@ -36,6 +36,10 @@ verification pass corrected the record:
 - **No B₂/liminf material exists in our repos.** Grep is clean across
   erdos-30 and the workspace. Our three-defect identity and bulk-cluster
   budget are finite-N upper-bound tools and do not touch liminf.
+- **Public fc material (not ours):** fc `158.lean` defines `B2`, proves
+  `b2_one` (B₂[1] ↔ IsSidon), and proves `isSidon` from the sorry-marked
+  `isSidon'` — the reduction template that reframes the attack. See
+  `research/158-ADJACENCY.md`.
 - **The "39-lemma contrib piece" is UNVERIFIED.** The first mine claimed a
   39-lemma piece ("counting and liminf interface for B₂[g] sets") already
   exists; the verification pass could not find it in our repos, and the 158
@@ -46,7 +50,10 @@ verification pass corrected the record:
 
 **The entire open argument** — turning a finite counting bound into
 `liminf = 0` (or a counterexample construction). Finite bounds do not touch
-liminf. This is not low-hanging.
+liminf. This is not low-hanging. The fc file does refine the target,
+though: the one lemma the attack needs is the B₂[2] analogue of the ESS94
+liminf<∞ bound — the reduction from that bound to `liminf = 0` already
+exists (see `research/158-ADJACENCY.md`).
 
 ## Status
 

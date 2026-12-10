@@ -40,6 +40,40 @@ kind: they sharpen the envelope, they do not force dips.
 formal-conjectures repo. Anyone attacking 158 can use them. They are not
 Svyable results and they do not shorten our path relative to anyone else's.
 
+## The fc 158.lean material (public, not ours)
+
+Source: `FormalConjectures/ErdosProblems/158.lean` in formal-conjectures
+(local vendored copy at
+`~/workspace/erdos-palomar/fc-1218-link/FormalConjectures/ErdosProblems/158.lean`).
+96 lines, exactly 2 sorries. What is in it:
+
+- `def B2 (g : ℕ) (A : Set ℕ)` — the exact B₂ API: for every `n`, the
+  encard of `{(x₁, x₂) | x₁ + x₂ = n ∧ x₁ ≤ x₂ ∧ x₁ ∈ A ∧ x₂ ∈ A}` is `≤ g`.
+- `lemma b2_one` — **proved, no sorry**: `B2 1 A ↔ IsSidon A`. Our Sidon
+  counting machinery therefore applies at `g = 1` as-is; the gap is `1 → 2`.
+- `theorem erdos_158` (main) — sorry.
+- `theorem erdos_158.variants.isSidon'` — sorry, despite the `research
+  solved` category label (labels are not proof). It states the ESS94 bound:
+  for infinite Sidon `A`,
+  `liminf |A ∩ {1,…,N}| · N^(−1/2) · (log N)^(1/2) < ∞`.
+- `theorem erdos_158.variants.isSidon` — the proof is real Lean, but it
+  depends on sorry-marked `isSidon'`, so the chain has a sorry at its base.
+  What it gives us is the **reduction template**: from a liminf<∞ bound
+  with a log factor, derive `liminf = 0` by contraposition — assume a
+  uniform positive lower bound `c` eventually, then `c · log N^(1/2) → ∞`
+  contradicts the finiteness of the liminf.
+
+## The refined missing lemma
+
+The attack's one lemma is therefore concrete: **prove the B₂[2] analogue
+of the ESS94 bound** — for infinite B₂[2] `A`,
+`liminf |A ∩ {1,…,N}| · N^(−1/2) · (log N)^(1/2) < ∞`. Feed that into the
+`isSidon` reduction template (with `B2 2` in place of `IsSidon`) and
+`liminf = 0` follows. The bound is the whole hard part — it is the
+statement that B₂[2] sets cannot stay uniformly dense — but at least the
+target is now one lemma with a known reduction, not an amorphous "whole
+open argument".
+
 ## The unverified piece
 
 The first mine claimed a 39-lemma contrib piece ("counting and liminf
@@ -52,10 +86,12 @@ problem later closes) — Sven's call.
 ## Attack shape (when someone has the idea)
 
 1. Pin the exact fc statement (`Erdos158.B2`, `liminf` API) — the catalog
-   statement above is the contract.
-2. The missing lemma is the dip-forcing step. Candidates to test first:
-   a block-decomposition / gap argument, or a B₂[2] extremal construction
-   with `liminf > 0` for the counterexample task.
+   statement above is the contract. The `B2` def and `b2_one` bridge are
+   already in fc `158.lean`; reuse them, do not redefine them.
+2. The missing lemma is the dip-forcing step, now concretely: the B₂[2]
+   analogue of the ESS94 liminf<∞ bound (see above). Candidates to test
+   first: a block-decomposition / gap argument for the bound, or a B₂[2]
+   extremal construction with `liminf > 0` for the counterexample task.
 3. Only then do `Challenge.lean` / `Solution.lean` / `comparator.json`
    land here. Do not write them first: a statement file with no proof idea
    is scaffolding, not progress.
