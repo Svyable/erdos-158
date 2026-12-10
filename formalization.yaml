@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# DRAFT — not submitted. No theorems proved in this repo yet: the missing
+# step is the entire open argument (see README). Fill in repository/commit
+# once Sven taps a submission. sorry_count 0 below means the repo contains
+# no proof content at all, NOT that the target is closed.
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 158: B₂[2] sets are thin infinitely often"
+  description: >-
+    Lean 4 formalization of Erdős 158: every infinite B₂[2] set A ⊆ ℕ
+    satisfies liminf A(N)/√N = 0. Thematic adjacency only: our erdos-30
+    Lindström counting bound is a natural ingredient, but the liminf
+    argument is entirely open.
+  authors:
+    - "Sven Hardy Benson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sven Hardy Benson"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75"]
+
+sources:
+  - title: "Erdős Problem 158"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/158"
+    type: "web page"
+    location: "https://www.erdosproblems.com/158"
+    relationship: "background"
+    note: "Problem statement."
+    author_endorsement: "not-contacted"
+  - title: "Conjectures.io Erdős 158 task"
+    id: "https://conjectures.io/problems/erdos158-erdos-158"
+    type: "web page"
+    location: "https://conjectures.io/problems/erdos158-erdos-158"
+    relationship: "background"
+    note: "Exact Lean statement and live bounty; $1,975 at Dec 10 ~02:45 UTC (TAO floats), 0 attempts."
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/Svyable/erdos-30"
+    relationship: "builds-on"
+    note: >-
+      The Lindström counting bound (erdos-30 @ 380b1aa) is a natural
+      ingredient for the finite-counting side. The liminf step is open.
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      fc 30.lean proves elementary_difference_count and distinct_sums_card
+      (public textbook lemmas, available to anyone).
+
+status:
+  scope: >-
+    WATCHLIST. Formalized: nothing. Not formalized: the entire open
+    argument turning a finite counting bound into liminf = 0 (or a
+    counterexample with liminf > 0).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Muse Spark"]
+      framework: "n/a"
+      tool_setup: "AI assistant used to draft and repair Lean proofs, checked with Lean and Lake"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    No proof content exists yet. The human author chose the statements and
+    audited them against the sources.
