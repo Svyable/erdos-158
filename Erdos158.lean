@@ -6,5 +6,5 @@ argument — turning a finite counting bound into `liminf = 0`. When an
 attack starts, `Challenge.lean` / `Solution.lean` / `comparator.json`
 land with it, and the CI audit grows into the full axiom audit. -/
 
-/-- Scaffold marker: the first real content lands with the attack. -/
+/- Scaffold marker: the first real content lands with the attack. -/
 def Erdos158.scaffold : Unit := ()
